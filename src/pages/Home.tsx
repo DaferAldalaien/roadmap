@@ -126,7 +126,7 @@ export default function Home() {
               href="#/frontend-beginner"
               className="group flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 font-bold text-ink-950 shadow-[0_10px_40px_-10px_rgba(45,212,168,0.5)] transition-all hover:shadow-[0_15px_50px_-10px_rgba(45,212,168,0.7)] hover:brightness-110"
             >
-              Start the Beginner Roadmap
+              Start the Frontend Roadmap
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a

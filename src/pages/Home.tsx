@@ -111,7 +111,7 @@ export default function Home() {
         />
         <div className="relative mx-auto max-w-7xl px-6 pb-24 pt-20 text-center sm:pb-32 sm:pt-28">
           <span className="font-ar inline-block rounded-full border border-accent/30 bg-accent-dim/50 px-4 py-1.5 text-sm text-accent-soft" dir="rtl">
-            خرائط طريق بالعربية
+            خرائط عربية
           </span>
           <h1 className="mx-auto mt-8 max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-6xl sm:leading-[1.15]">
             Developer Roadmaps,
@@ -123,15 +123,8 @@ export default function Home() {
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
-              href="#/frontend-beginner"
-              className="group flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 font-bold text-ink-950 shadow-[0_10px_40px_-10px_rgba(45,212,168,0.5)] transition-all hover:shadow-[0_15px_50px_-10px_rgba(45,212,168,0.7)] hover:brightness-110"
-            >
-              Start the Frontend Roadmap
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
-            <a
               href="#roadmaps"
-              className="rounded-xl border border-ink-600 bg-ink-800 px-8 py-3.5 font-bold text-slate-200 transition-colors hover:bg-ink-700"
+              className="rounded-xl bg-accent px-8 py-3.5 font-bold text-ink-950 shadow-[0_10px_40px_-10px_rgba(45,212,168,0.5)] transition-all hover:shadow-[0_15px_50px_-10px_rgba(45,212,168,0.7)] hover:brightness-110"
             >
               Browse all roadmaps
             </a>

@@ -331,6 +331,35 @@ export default function RoadmapFrontendBeginner() {
         <Graph onOpen={setOpen} isDone={isDone} toggle={toggle} />
       </section>
 
+      {/* Role and Output Summary in Arabic */}
+      <section className="mx-auto max-w-4xl px-6 pb-16 pt-6">
+        <div className="rounded-2xl border border-ink-800 bg-ink-900/80 p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-white mb-3 text-right" dir="rtl">
+            دور مطور الواجهات الأمامية (Frontend Developer) ومخرجات التعلم
+          </h2>
+          <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-right mb-4" dir="rtl">
+            تتمثل الدور الرئيسي لمطور الواجهات الأمامية في تحويل التصاميم والأفكار إلى واجهات مستخدم تفاعلية، سريعة، وسهلة الاستخدام باستخدام أحدث التقنيات مثل HTML و CSS و JavaScript ومكتبة React.
+          </p>
+          <h3 className="text-lg font-semibold text-accent mb-2 text-right" dir="rtl">
+            المخرجات النهائية للمسار:
+          </h3>
+          <ul className="space-y-2 text-slate-300 text-sm sm:text-base text-right" dir="rtl">
+            <li className="flex items-start justify-end gap-2">
+              <span>بناء مواقع وتطبيقات ويب تفاعلية ومتجاوبة بالكامل مع جميع الشاشات.</span>
+              <span className="text-accent font-bold">•</span>
+            </li>
+            <li className="flex items-start justify-end gap-2">
+              <span>القدرة على إدارة حالة التطبيق (State Management) والتعامل مع واجهات البرمجة (APIs).</span>
+              <span className="text-accent font-bold">•</span>
+            </li>
+            <li className="flex items-start justify-end gap-2">
+              <span>كتابة كود نظيف، منظم، وقابل للاختبار والصيانة باستخدام أدوات المطورين الحديثة (Git, Vitest).</span>
+              <span className="text-accent font-bold">•</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       {open && (
         <Drawer
           node={open}

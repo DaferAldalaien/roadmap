@@ -21,15 +21,6 @@ export const roadmaps: RoadmapCard[] = [
     featured: true,
   },
   {
-    slug: 'frontend',
-    title: 'Frontend',
-    desc: 'كل ما تحتاجه لتصبح مطوّر واجهات محترف — Everything to become a professional frontend developer: modern frameworks, state management, performance.',
-    icon: 'MonitorSmartphone',
-    nodes: 32,
-    hours: 260,
-    level: 'Intermediate',
-  },
-  {
     slug: 'backend',
     title: 'Backend',
     desc: 'تعلّم بناء الخدمات الخلفية — Learn to build APIs, databases, authentication and deployment on servers.',

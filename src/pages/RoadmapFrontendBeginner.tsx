@@ -47,9 +47,7 @@ function edgeColor(c: RoadmapNode['color']) {
 
 function NodeCard({
   node,
-  done,
   onOpen,
-  onToggleDone,
 }: {
   node: RoadmapNode;
   done: boolean;
@@ -72,24 +70,9 @@ function NodeCard({
           node.color
         )}`}
       >
-        <button
-          type="button"
-          aria-label={done ? 'Mark as not done' : 'Mark as done'}
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleDone();
-          }}
-          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 transition-all ${
-            done
-              ? 'border-accent bg-accent text-ink-950'
-              : 'border-ink-600 bg-transparent hover:border-accent'
-          }`}
-        >
-          {done && <Check className="h-3.5 w-3.5" strokeWidth={3.5} />}
-        </button>
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-2">
-            <span className={`text-sm font-bold ${done ? 'text-slate-400 line-through' : 'text-white'}`}>
+            <span className="text-sm font-bold text-white">
               {node.label}
             </span>
             <span className="font-ar shrink-0 text-[11px] text-slate-500" dir="rtl">
@@ -170,9 +153,7 @@ function Graph({
 
 function Drawer({
   node,
-  done,
   onClose,
-  onToggleDone,
 }: {
   node: RoadmapNode;
   done: boolean;
@@ -203,19 +184,6 @@ function Drawer({
 
         <div className="space-y-8 px-6 py-6">
           <p className="font-ar text-sm leading-relaxed text-slate-300">{node.desc}</p>
-
-          <button
-            type="button"
-            onClick={onToggleDone}
-            className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 font-bold transition-all ${
-              done
-                ? 'border border-accent/40 bg-accent-dim text-accent-soft'
-                : 'bg-accent text-ink-950 hover:brightness-110'
-            }`}
-          >
-            <Check className={`h-4 w-4 ${done ? '' : 'opacity-50'}`} />
-            {done ? 'Completed — great job!' : 'Mark as complete'}
-          </button>
 
           <div>
             <h4 className="mb-3 flex items-center gap-2 text-sm font-bold text-white">
@@ -301,28 +269,11 @@ export default function RoadmapFrontendBeginner() {
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
             Eight steps in the right order: start at HTML and follow the map down to Vitest. Click
-            any step for details, and check it off to track your progress —{' '}
+            any step for details —{' '}
             <span className="font-ar" dir="rtl">
-              ثماني خطوات بالترتيب الصحيح، علّم على كل خطوة لتتبع تقدمك
+              ثماني خطوات بالترتيب الصحيح، اضغط على أي خطوة للتفاصيل
             </span>
           </p>
-
-          {/* progress */}
-          <div className="mx-auto mt-8 max-w-md">
-            <div className="mb-2 flex items-center justify-between text-xs text-slate-400">
-              <span>Your progress</span>
-              <span className="font-bold text-accent">{pct}%</span>
-            </div>
-            <div className="h-2.5 overflow-hidden rounded-full bg-ink-800">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-accent to-accent-soft transition-all duration-500"
-                style={{ width: `${pct}%` }}
-              />
-            </div>
-            <p className="mt-2 text-xs text-slate-500">
-              {doneCount} of {frontendBeginnerNodes.length} topics completed
-            </p>
-          </div>
         </div>
       </section>
 

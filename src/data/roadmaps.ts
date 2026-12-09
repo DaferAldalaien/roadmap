@@ -12,7 +12,7 @@ export interface RoadmapCard {
 export const roadmaps: RoadmapCard[] = [
   {
     slug: 'frontend-beginner',
-    title: 'Frontend Beginner',
+    title: 'Frontend',
     desc: 'ابدأ من الصفر — Start from zero: HTML, CSS, JavaScript, then Git & GitHub, npm, React, Tailwind and Vitest, in the right order.',
     icon: 'Layout',
     nodes: 8,

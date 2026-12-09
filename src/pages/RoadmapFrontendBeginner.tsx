@@ -297,7 +297,7 @@ export default function RoadmapFrontendBeginner() {
             FRONTEND BEGINNER ROADMAP
           </span>
           <h1 className="mt-6 text-3xl font-extrabold text-white sm:text-5xl">
-            Frontend Beginner
+            Frontend
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
             Eight steps in the right order: start at HTML and follow the map down to Vitest. Click

@@ -4,7 +4,7 @@ import { Route, Menu, X, Star, Globe } from 'lucide-react';
 const links = [
   { label: 'Home', href: '#/' },
   { label: 'Roadmaps', href: '#roadmaps' },
-  { label: 'Frontend Beginner', href: '#/frontend-beginner' },
+  { label: 'Frontend', href: '#/frontend-beginner' },
 ];
 
 export default function Layout({ children }: { children: React.ReactNode }) {

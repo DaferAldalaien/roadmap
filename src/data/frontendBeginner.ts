@@ -4,6 +4,12 @@ export interface SubTopic {
   desc: string;
 }
 
+export interface RoadmapResource {
+  title: string;
+  url: string;
+  kind: 'bullet' | 'course';
+}
+
 export interface RoadmapNode {
   id: string;
   label: string;
@@ -12,7 +18,7 @@ export interface RoadmapNode {
   color: 'accent' | 'blue' | 'orange' | 'pink' | 'violet' | 'cyan' | 'yellow' | 'red';
   desc: string;
   subTopics: SubTopic[];
-  resources: { title: string; type: 'video' | 'read' | 'practice' }[];
+  resources: RoadmapResource[];
 }
 
 export interface GraphEdge {
@@ -35,9 +41,16 @@ export const frontendBeginnerNodes: RoadmapNode[] = [
       { id: 'h4', title: 'Accessibility', desc: 'إمكانية الوصول — alt and aria attributes to make your site work for everyone' },
     ],
     resources: [
-      { title: 'HTML Full Course', type: 'video' },
-      { title: 'MDN HTML Guide', type: 'read' },
-      { title: 'Build your first page', type: 'practice' },
+      {
+        title: 'HTML Fast Track (Bullet)',
+        url: 'https://www.youtube.com/watch?v=Pwatx1n1Ws0&t=1s',
+        kind: 'bullet',
+      },
+      {
+        title: 'HTML Full Course',
+        url: 'https://www.youtube.com/watch?v=qfPUMV9J5yw&t=10s',
+        kind: 'course',
+      },
     ],
   },
   {
@@ -54,9 +67,16 @@ export const frontendBeginnerNodes: RoadmapNode[] = [
       { id: 'c4', title: 'Responsive Design', desc: 'التصميم المتجاوب — Media queries so your site works on mobile and desktop' },
     ],
     resources: [
-      { title: 'CSS Crash Course', type: 'video' },
-      { title: 'Flexbox Froggy', type: 'practice' },
-      { title: 'CSS Grid Guide', type: 'read' },
+      {
+        title: 'CSS Fast Track (Bullet)',
+        url: 'https://www.youtube.com/watch?v=Pwatx1n1Ws0&t=1s',
+        kind: 'bullet',
+      },
+      {
+        title: 'CSS Full Course',
+        url: 'https://www.youtube.com/watch?v=qyVkLebgfzY&t=56s',
+        kind: 'course',
+      },
     ],
   },
   {
@@ -73,9 +93,16 @@ export const frontendBeginnerNodes: RoadmapNode[] = [
       { id: 'j4', title: 'Async / Await', desc: 'العمليات غير المتزامنة — Promises and fetching data from a server' },
     ],
     resources: [
-      { title: 'JavaScript Full Course', type: 'video' },
-      { title: 'Modern JavaScript Tutorial', type: 'read' },
-      { title: 'JS Practice exercises', type: 'practice' },
+      {
+        title: 'JavaScript Fast Track (Bullet)',
+        url: 'https://www.youtube.com/watch?v=NKY0Fx68OlE&t=4196s',
+        kind: 'bullet',
+      },
+      {
+        title: 'JavaScript Full Course',
+        url: 'https://www.youtube.com/watch?v=GM6dQBmc-Xg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv',
+        kind: 'course',
+      },
     ],
   },
   {
@@ -92,9 +119,16 @@ export const frontendBeginnerNodes: RoadmapNode[] = [
       { id: 'g4', title: 'Pull Requests', desc: 'طلبات الدمج — Review code with your team before merging it' },
     ],
     resources: [
-      { title: 'Git & GitHub Crash Course', type: 'video' },
-      { title: 'Learn Git Branching', type: 'practice' },
-      { title: 'GitHub Docs', type: 'read' },
+      {
+        title: 'Git & GitHub Fast Track (Bullet)',
+        url: 'https://www.youtube.com/watch?v=N7qWNQxFq90&t=138s',
+        kind: 'bullet',
+      },
+      {
+        title: 'Git & GitHub Full Course',
+        url: 'https://www.youtube.com/watch?v=ACOiGZoqC8w&list=PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF',
+        kind: 'course',
+      },
     ],
   },
   {
@@ -110,8 +144,11 @@ export const frontendBeginnerNodes: RoadmapNode[] = [
       { id: 'n3', title: 'Scripts & commands', desc: 'السكربتات والأوامر — Run builds, tests and your local dev server' },
     ],
     resources: [
-      { title: 'npm Explained', type: 'video' },
-      { title: 'npm Docs', type: 'read' },
+      {
+        title: 'npm Course',
+        url: 'https://www.youtube.com/watch?v=cqEDJkWU-FI',
+        kind: 'bullet',
+      },
     ],
   },
   {
@@ -128,9 +165,16 @@ export const frontendBeginnerNodes: RoadmapNode[] = [
       { id: 'r4', title: 'Lists & conditional rendering', desc: 'القوائم والعرض الشرطي — Render data and show/hide elements conditionally' },
     ],
     resources: [
-      { title: 'React Full Course', type: 'video' },
-      { title: 'react.dev', type: 'read' },
-      { title: 'Build your first React app', type: 'practice' },
+      {
+        title: 'React Fast Track (Bullet)',
+        url: 'https://www.youtube.com/watch?v=fJSFus0pxZI&t=6s',
+        kind: 'bullet',
+      },
+      {
+        title: 'React Full Course',
+        url: 'https://www.youtube.com/watch?v=PmZdQ4MiqwQ&list=PLOORLoXkJA58',
+        kind: 'course',
+      },
     ],
   },
   {
@@ -146,8 +190,11 @@ export const frontendBeginnerNodes: RoadmapNode[] = [
       { id: 't3', title: 'Responsive & hover states', desc: 'التجاوب والتفاعل — sm: md: lg: and hover: prefixes made easy' },
     ],
     resources: [
-      { title: 'Tailwind Crash Course', type: 'video' },
-      { title: 'tailwindcss.com', type: 'read' },
+      {
+        title: 'Tailwind CSS Course',
+        url: 'https://www.youtube.com/watch?v=Pk3hhCJG2Dk&t=525s',
+        kind: 'bullet',
+      },
     ],
   },
   {
@@ -163,8 +210,11 @@ export const frontendBeginnerNodes: RoadmapNode[] = [
       { id: 'v3', title: 'Code Coverage', desc: 'تغطية الكود — Know how much of your code is covered by tests' },
     ],
     resources: [
-      { title: 'Unit Testing Intro', type: 'read' },
-      { title: 'vitest.dev', type: 'read' },
+      {
+        title: 'Vitest Course',
+        url: 'https://www.youtube.com/watch?v=6dOpQIwyV6g&t=180s',
+        kind: 'bullet',
+      },
     ],
   },
 ];

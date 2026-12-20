@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, Check, Clock, Play, BookOpen, Rocket, X } from 'lucide-react';
+import { ArrowLeft, Clock, ExternalLink, Play, Rocket, X, Zap } from 'lucide-react';
 import { frontendBeginnerNodes, frontendBeginnerEdges, type RoadmapNode } from '@/data/frontendBeginner';
 import { useProgress } from '@/hooks/useProgress';
 
@@ -160,7 +160,20 @@ function Drawer({
   onClose: () => void;
   onToggleDone: () => void;
 }) {
-  const typeIcon = { video: Play, read: BookOpen, practice: Rocket };
+  const kindMeta = {
+    bullet: {
+      icon: Zap,
+      badge: 'Short · AI Era',
+      badgeClass: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
+      iconClass: 'text-amber-300',
+    },
+    course: {
+      icon: Play,
+      badge: 'Traditional · Full',
+      badgeClass: 'border-accent/30 bg-accent-dim/50 text-accent-soft',
+      iconClass: 'text-accent',
+    },
+  };
 
   return (
     <div className="fixed inset-0 z-50">
@@ -209,21 +222,36 @@ function Drawer({
           <div>
             <h4 className="mb-3 flex items-center gap-2 text-sm font-bold text-white">
               <Rocket className="h-4 w-4 text-accent" />
-              Suggested resources
+              Courses
+              <span className="font-ar text-xs font-normal text-slate-500">الدورات</span>
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               {node.resources.map((r) => {
-                const Icon = typeIcon[r.type];
+                const meta = kindMeta[r.kind];
+                const Icon = meta.icon;
                 return (
-                  <li
-                    key={r.title}
-                    className="group flex cursor-pointer items-center justify-between rounded-lg border border-ink-800 bg-ink-850 px-4 py-3 transition-colors hover:border-accent/40"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Icon className="h-4 w-4 text-accent" />
-                      <span className="text-sm text-slate-100">{r.title}</span>
-                    </div>
-                    <ArrowLeft className="h-3.5 w-3.5 text-slate-600 transition-transform group-hover:-translate-x-1" />
+                  <li key={`${r.kind}-${r.url}`}>
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-3 rounded-lg border border-ink-800 bg-ink-850 px-4 py-3 transition-colors hover:border-accent/40 hover:bg-ink-800"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <Icon className={`h-4 w-4 shrink-0 ${meta.iconClass}`} />
+                        <div className="min-w-0">
+                          <div className="truncate text-sm font-medium text-slate-100">
+                            {r.title}
+                          </div>
+                          <span
+                            className={`mt-1 inline-block rounded-full border px-2 py-0.5 text-[10px] font-medium ${meta.badgeClass}`}
+                          >
+                            {meta.badge}
+                          </span>
+                        </div>
+                      </div>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-accent" />
+                    </a>
                   </li>
                 );
               })}

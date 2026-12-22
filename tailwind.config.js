@@ -5,17 +5,18 @@ export default {
     extend: {
       colors: {
         ink: {
-          950: '#0a0e13',
-          900: '#0f141b',
-          850: '#141b24',
-          800: '#1a232e',
-          700: '#243041',
-          600: '#33425a',
+          950: '#0D0D0D',
+          900: '#141414',
+          850: '#1A1A1A',
+          800: '#222222',
+          700: '#2E2E2E',
+          600: '#424242',
         },
         accent: {
-          DEFAULT: '#2dd4a8',
-          soft: '#5ce6c4',
-          dim: '#0f3d33',
+          DEFAULT: '#E62E2D',
+          hover: '#F23C3B',
+          soft: '#FF706F',
+          dim: '#2B1111',
         },
       },
       fontFamily: {

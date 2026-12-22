@@ -19,28 +19,28 @@ frontendBeginnerNodes.forEach((n) => {
 
 function colorClasses(c: RoadmapNode['color']) {
   const map: Record<RoadmapNode['color'], string> = {
-    accent: 'border-accent text-accent',
-    blue: 'border-blue-400 text-blue-300',
-    orange: 'border-orange-400 text-orange-300',
-    pink: 'border-pink-400 text-pink-300',
-    violet: 'border-violet-400 text-violet-300',
-    cyan: 'border-cyan-400 text-cyan-300',
-    yellow: 'border-yellow-400 text-yellow-300',
-    red: 'border-red-400 text-red-300',
+    accent: 'border-l-accent text-accent',
+    blue: 'border-l-blue-400 text-blue-300',
+    orange: 'border-l-orange-400 text-orange-300',
+    pink: 'border-l-pink-400 text-pink-300',
+    violet: 'border-l-violet-400 text-violet-300',
+    cyan: 'border-l-cyan-400 text-cyan-300',
+    yellow: 'border-l-yellow-400 text-yellow-300',
+    red: 'border-l-accent text-accent-soft',
   };
   return map[c];
 }
 
 function edgeColor(c: RoadmapNode['color']) {
   const map: Record<RoadmapNode['color'], string> = {
-    accent: '#2dd4a8',
+    accent: '#E62E2D',
     blue: '#60a5fa',
     orange: '#fb923c',
     pink: '#f472b6',
     violet: '#a78bfa',
     cyan: '#22d3ee',
     yellow: '#facc15',
-    red: '#f87171',
+    red: '#E62E2D',
   };
   return map[c];
 }
@@ -66,21 +66,22 @@ function NodeCard({
         tabIndex={0}
         onClick={onOpen}
         onKeyDown={(e) => e.key === 'Enter' && onOpen()}
-        className={`group relative flex h-full cursor-pointer items-center gap-3 rounded-xl border border-ink-700 border-l-2 bg-ink-850 px-4 py-3 transition-all duration-200 hover:bg-ink-800 hover:shadow-lg ${colorClasses(
+        className={`group relative flex h-full cursor-pointer items-center gap-3 rounded-xl border border-ink-700 border-l-[3px] bg-ink-850 px-4 py-3 transition-all duration-200 hover:border-ink-600 hover:bg-ink-800 hover:shadow-[0_12px_30px_-12px_rgba(230,46,45,0.3)] ${colorClasses(
           node.color
         )}`}
       >
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-2">
-            <span className="text-sm font-bold text-white">
+            <span className="text-sm font-extrabold tracking-tight text-white">
               {node.label}
             </span>
-            <span className="font-ar shrink-0 text-[11px] text-slate-500" dir="rtl">
+            <span className="font-ar shrink-0 text-[11px] text-neutral-400" dir="rtl">
               {node.labelAr}
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-slate-500">
-            {node.subTopics.length} subtopics
+          <p className="mt-0.5 text-xs text-neutral-500">
+            {node.subTopics.length} subtopics · {node.resources.length}{' '}
+            {node.resources.length === 1 ? 'course' : 'courses'}
           </p>
         </div>
       </div>
@@ -133,7 +134,7 @@ function Graph({
             d={e.d}
             stroke={e.color}
             strokeWidth={2}
-            strokeOpacity={0.5}
+            strokeOpacity={0.55}
             className="edge-line"
           />
         ))}
@@ -164,54 +165,56 @@ function Drawer({
     bullet: {
       icon: Zap,
       badge: 'Short · AI Era',
-      badgeClass: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
-      iconClass: 'text-amber-300',
+      badgeClass: 'border-white/20 bg-white/10 text-white',
+      iconClass: 'text-white',
     },
     course: {
       icon: Play,
       badge: 'Traditional · Full',
-      badgeClass: 'border-accent/30 bg-accent-dim/50 text-accent-soft',
+      badgeClass: 'border-accent/40 bg-accent-dim text-accent-soft',
       iconClass: 'text-accent',
     },
   };
 
   return (
     <div className="fixed inset-0 z-50">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
       <aside className="animate-drawer-in absolute bottom-0 left-0 top-0 w-full max-w-lg overflow-y-auto border-r border-ink-700 bg-ink-900 shadow-2xl">
-        <div className="sticky top-0 flex items-center justify-between border-b border-ink-800 bg-ink-900/95 px-6 py-4 backdrop-blur">
+        <div className="h-[3px] w-full bg-accent" />
+        <div className="sticky top-0 flex items-center justify-between border-b border-ink-700 bg-ink-900/95 px-6 py-4 backdrop-blur">
           <div>
-            <h3 className="text-lg font-bold text-white">{node.label}</h3>
-            <p className="font-ar text-xs text-slate-500" dir="rtl">
+            <h3 className="text-lg font-extrabold tracking-tight text-white">{node.label}</h3>
+            <p className="font-ar text-xs text-neutral-400" dir="rtl">
               {node.labelAr}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-ink-700 p-2 text-slate-400 transition-colors hover:bg-ink-800 hover:text-white"
+            className="rounded-lg border border-ink-700 bg-ink-850 p-2 text-neutral-400 transition-colors hover:border-accent/50 hover:text-white"
+            aria-label="Close"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="space-y-8 px-6 py-6">
-          <p className="font-ar text-sm leading-relaxed text-slate-300">{node.desc}</p>
+          <p className="font-ar text-sm leading-relaxed text-neutral-300">{node.desc}</p>
 
           <div>
             <h4 className="mb-3 flex items-center gap-2 text-sm font-bold text-white">
               <Clock className="h-4 w-4 text-accent" />
               What you'll learn
-              <span className="font-ar text-xs font-normal text-slate-500">ماذا ستتعلم</span>
+              <span className="font-ar text-xs font-normal text-neutral-500">ماذا ستتعلم</span>
             </h4>
             <ul className="space-y-2">
               {node.subTopics.map((s) => (
                 <li
                   key={s.id}
-                  className="rounded-lg border border-ink-800 bg-ink-850 px-4 py-3 transition-colors hover:border-ink-700"
+                  className="rounded-lg border border-ink-700 bg-ink-850 px-4 py-3 transition-colors hover:border-ink-600"
                 >
-                  <div className="text-sm font-medium text-slate-100">{s.title}</div>
-                  <p className="font-ar mt-1 text-xs leading-relaxed text-slate-500" dir="rtl">
+                  <div className="text-sm font-semibold text-neutral-100">{s.title}</div>
+                  <p className="font-ar mt-1 text-xs leading-relaxed text-neutral-400" dir="rtl">
                     {s.desc}
                   </p>
                 </li>
@@ -223,7 +226,7 @@ function Drawer({
             <h4 className="mb-3 flex items-center gap-2 text-sm font-bold text-white">
               <Rocket className="h-4 w-4 text-accent" />
               Courses
-              <span className="font-ar text-xs font-normal text-slate-500">الدورات</span>
+              <span className="font-ar text-xs font-normal text-neutral-500">الدورات</span>
             </h4>
             <ul className="space-y-2.5">
               {node.resources.map((r) => {
@@ -235,22 +238,22 @@ function Drawer({
                       href={r.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-3 rounded-lg border border-ink-800 bg-ink-850 px-4 py-3 transition-colors hover:border-accent/40 hover:bg-ink-800"
+                      className="group flex items-center justify-between gap-3 rounded-lg border border-ink-700 bg-ink-850 px-4 py-3 transition-all hover:border-accent/60 hover:bg-ink-800"
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <Icon className={`h-4 w-4 shrink-0 ${meta.iconClass}`} />
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-medium text-slate-100">
+                          <div className="truncate text-sm font-semibold text-neutral-100">
                             {r.title}
                           </div>
                           <span
-                            className={`mt-1 inline-block rounded-full border px-2 py-0.5 text-[10px] font-medium ${meta.badgeClass}`}
+                            className={`mt-1 inline-block rounded-md border px-2 py-0.5 text-[10px] font-semibold ${meta.badgeClass}`}
                           >
                             {meta.badge}
                           </span>
                         </div>
                       </div>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-accent" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-neutral-500 transition-colors group-hover:text-accent" />
                     </a>
                   </li>
                 );
@@ -266,39 +269,38 @@ function Drawer({
 export default function RoadmapFrontendBeginner() {
   const { isDone, toggle } = useProgress();
   const [open, setOpen] = useState<RoadmapNode | null>(null);
-  const doneCount = frontendBeginnerNodes.filter((n) => isDone(n.id)).length;
-  const pct = Math.round((doneCount / frontendBeginnerNodes.length) * 100);
 
   return (
     <div className="animate-fade-up">
       {/* header */}
-      <section className="relative overflow-hidden border-b border-ink-800">
+      <section className="brand-grid relative overflow-hidden border-b border-ink-700/80">
         <div
-          className="pointer-events-none absolute inset-0 opacity-40"
+          className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 50% 60% at 50% -10%, rgba(45,212,168,0.25), transparent)',
+              'radial-gradient(ellipse 50% 60% at 50% -10%, rgba(230,46,45,0.28), transparent 70%)',
           }}
         />
         <div className="relative mx-auto max-w-5xl px-6 pb-12 pt-14 text-center">
           <button
             type="button"
             onClick={() => (window.location.hash = '')}
-            className="mx-auto mb-6 flex items-center gap-1.5 text-sm text-slate-400 transition-colors hover:text-accent"
+            className="mx-auto mb-6 flex items-center gap-1.5 text-sm font-medium text-neutral-400 transition-colors hover:text-accent"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to all roadmaps
           </button>
-          <span className="inline-block rounded-full border border-accent/30 bg-accent-dim/50 px-4 py-1.5 text-xs font-medium tracking-wider text-accent-soft">
-            FRONTEND BEGINNER ROADMAP
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-white shadow-md">
+            <Zap className="h-3 w-3 fill-current" />
+            Frontend Beginner Roadmap
           </span>
-          <h1 className="mt-6 text-3xl font-extrabold text-white sm:text-5xl">
+          <h1 className="mt-6 text-4xl font-black italic tracking-tight text-white sm:text-5xl">
             Frontend
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-neutral-400 sm:text-base">
             Eight steps in the right order: start at HTML and follow the map down to Vitest. Click
             any step for details —{' '}
-            <span className="font-ar" dir="rtl">
+            <span className="font-ar text-neutral-300" dir="rtl">
               ثماني خطوات بالترتيب الصحيح، اضغط على أي خطوة للتفاصيل
             </span>
           </p>
@@ -312,28 +314,38 @@ export default function RoadmapFrontendBeginner() {
 
       {/* Role and Output Summary in Arabic */}
       <section className="mx-auto max-w-4xl px-6 pb-16 pt-6">
-        <div className="rounded-2xl border border-ink-800 bg-ink-900/80 p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-white mb-3 text-right" dir="rtl">
+        <div className="rounded-xl border border-ink-700 border-t-[3px] border-t-accent bg-ink-850 p-6 sm:p-8">
+          <h2 className="mb-3 text-right text-xl font-bold text-white" dir="rtl">
             دور مطور الواجهات الأمامية (Frontend Developer) ومخرجات التعلم
           </h2>
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-right mb-4" dir="rtl">
-            تتمثل الدور الرئيسي لمطور الواجهات الأمامية في تحويل التصاميم والأفكار إلى واجهات مستخدم تفاعلية، سريعة، وسهلة الاستخدام باستخدام أحدث التقنيات مثل HTML و CSS و JavaScript ومكتبة React.
+          <p
+            className="mb-4 text-right text-sm leading-relaxed text-neutral-300 sm:text-base"
+            dir="rtl"
+          >
+            تتمثل الدور الرئيسي لمطور الواجهات الأمامية في تحويل التصاميم والأفكار إلى واجهات مستخدم
+            تفاعلية، سريعة، وسهلة الاستخدام باستخدام أحدث التقنيات مثل HTML و CSS و JavaScript
+            ومكتبة React.
           </p>
-          <h3 className="text-lg font-semibold text-accent mb-2 text-right" dir="rtl">
+          <h3 className="mb-2 text-right text-lg font-semibold text-accent" dir="rtl">
             المخرجات النهائية للمسار:
           </h3>
-          <ul className="space-y-2 text-slate-300 text-sm sm:text-base text-right" dir="rtl">
+          <ul className="space-y-2 text-right text-sm text-neutral-300 sm:text-base" dir="rtl">
             <li className="flex items-start justify-end gap-2">
               <span>بناء مواقع وتطبيقات ويب تفاعلية ومتجاوبة بالكامل مع جميع الشاشات.</span>
-              <span className="text-accent font-bold">•</span>
+              <span className="font-bold text-accent">•</span>
             </li>
             <li className="flex items-start justify-end gap-2">
-              <span>القدرة على إدارة حالة التطبيق (State Management) والتعامل مع واجهات البرمجة (APIs).</span>
-              <span className="text-accent font-bold">•</span>
+              <span>
+                القدرة على إدارة حالة التطبيق (State Management) والتعامل مع واجهات البرمجة (APIs).
+              </span>
+              <span className="font-bold text-accent">•</span>
             </li>
             <li className="flex items-start justify-end gap-2">
-              <span>كتابة كود نظيف، منظم، وقابل للاختبار والصيانة باستخدام أدوات المطورين الحديثة (Git, Vitest).</span>
-              <span className="text-accent font-bold">•</span>
+              <span>
+                كتابة كود نظيف، منظم، وقابل للاختبار والصيانة باستخدام أدوات المطورين الحديثة (Git,
+                Vitest).
+              </span>
+              <span className="font-bold text-accent">•</span>
             </li>
           </ul>
         </div>

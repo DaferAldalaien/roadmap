@@ -8,8 +8,8 @@ html {
 
 body {
   font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  background-color: #0a0e13;
-  color: #e6edf3;
+  background-color: #0d0d0d;
+  color: #f5f5f5;
 }
 
 /* Arabic glosses render in the Arabic face automatically via font fallback */
@@ -22,14 +22,14 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f141b;
+  background: #141414;
 }
 ::-webkit-scrollbar-thumb {
-  background: #243041;
-  border-radius: 8px;
+  background: #2e2e2e;
+  border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #33425a;
+  background: #e62e2d;
 }
 
 @keyframes fadeUp {
@@ -71,4 +71,12 @@ body {
 .edge-line {
   stroke-dasharray: 6 6;
   animation: dashFlow 1.6s linear infinite;
+}
+
+/* Subtle diagonal grid texture matching ZiLab27 geometric energy */
+.brand-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
